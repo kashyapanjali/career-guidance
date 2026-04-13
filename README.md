@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# Career Guidance App — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based web application that helps students discover the best career path using AI-powered analysis.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Form-Based Analysis** — Enter name, CGPA, and skills to get career recommendations
+- **Resume Upload** — Upload PDF/DOCX/TXT resume for automatic skill extraction and career matching
+- **AI Career Recommendations** — Best match career path with match percentage + alternative options
+- **Skills Gap Analysis** — Visual chart comparing your skills vs. required skills for the recommended career
+- **Career Roadmap Viewer** — Interactive roadmap with topics, subtopics, and learning resources (powered by roadmap.sh)
+- **Download Roadmap as PNG** — Export the career roadmap as an image
+- **AI Chatbot** — Gemini-powered career counselor for real-time Q&A
+- **Dark Mode** — Toggle between light and dark themes
+- **Animated Stats** — Engaging stat counters on the home page
+- **Local Fallback** — Works even if the backend is unavailable (uses local scoring logic)
+- **Session Persistence** — Saves last results using localStorage
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+| Technology | Purpose |
+|---|---|
+| React 19 | Frontend framework |
+| JavaScript | Application logic |
+| CSS | Custom styling |
+| Lucide React | Icons |
+| html2canvas | Roadmap PNG export |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# Clone the repository
+git clone <repository-url>
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Go to the frontend folder
+cd career-guidance
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Install dependencies
+npm install
 
-### `npm run eject`
+# Start the dev server
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The app runs at `http://localhost:3000`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Environment Variables
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create a `.env` file in the project root (optional):
 
-## Learn More
+```
+REACT_APP_API_URL=http://127.0.0.1:5000
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+If the backend is not running, the app will still work using local logic.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```
+career-guidance/
+├── public/
+│   └── index.html
+├── src/
+│   ├── App.js                   # Root component
+│   ├── CareerGuidanceApp.js     # Main app (Home, Form, Resume Upload, Results, Chatbot)
+│   ├── CareerGuidanceApp.css    # All app styles
+│   ├── RoadmapViewer.js         # Interactive career roadmap viewer
+│   ├── RoadmapViewer.css        # Roadmap viewer styles
+│   └── index.js                 # Entry point
+├── package.json
+└── README.md
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Pages & Components
 
-### Making a Progressive Web App
+| Component | Description |
+|---|---|
+| `HomePage` | Landing page with feature cards and animated stats |
+| `FormPage` | Input form for name, CGPA, and skill selection |
+| `ResumeUploadPage` | Drag & drop resume upload with file preview |
+| `ResultsPage` | Career match results, skills gap chart, courses, companies, roadmap |
+| `RoadmapViewer` | Full interactive roadmap with resource panel |
+| `ChatBot` | Floating AI career assistant |
+| `StatCounter` | Animated number counter with intersection observer |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
